@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Dárková Karta - <%= address.substring(0, 20) %>...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .print-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .no-print {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .print-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        .card-container {
+            background: white;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f7931a;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            font-size: 18px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .card-date {
+            font-size: 14px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .network-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f7931a;
+            color: white;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .qr-section {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 30px;
+        }
+
+        .qr-box {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px dashed #ccc;
+        }
+
+        .qr-box img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .qr-label {
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .qr-sublabel {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .seed-section {
+            margin: 40px 0;
+        }
+
+        .seed-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .seed-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .seed-word {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .seed-word-number {
+            color: #999;
+            margin-right: 8px;
+            font-size: 11px;
+        }
+
+        .seed-word-text {
+            color: #333;
+        }
+
+        .address-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #f7931a;
+        }
+
+        .address-label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .address-value {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+            word-break: break-all;
+            font-weight: 600;
+        }
+
+        .token-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .token-label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        .token-value {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #1b5e20;
+            word-break: break-all;
+            font-weight: 600;
+        }
+
+        .token-url {
+            font-size: 12px;
+            color: #4caf50;
+            margin-top: 8px;
+        }
+
+        .warning-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            border-radius: 10px;
+        }
+
+        .warning-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-content {
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        .warning-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .warning-content li {
+            margin-bottom: 5px;
+        }
+
+        .warning-content strong {
+            font-weight: 700;
+        }
+
+        .instructions {
+            margin: 30px 0;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .instructions-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .instructions-content {
+            font-size: 13px;
+            color: #0d47a1;
+            line-height: 1.8;
+        }
+
+        .instructions-content ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instructions-content li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .bitcoin-logo {
+            font-size: 48px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .card-container {
+                box-shadow: none;
+                page-break-after: always;
+            }
+
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-container {
+                padding: 20px;
+            }
+
+            .card-title {
+                font-size: 28px;
+            }
+
+            .qr-section {
+                flex-direction: column;
+            }
+
+            .seed-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-container">
+        <!-- Print Controls (hidden when printing) -->
+        <div class="no-print">
+            <h2 style="margin-bottom: 15px;">✅ Dárková Karta Vygenerována!</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                Kartička je připravena k tisku. Seed phrase je zobrazen POUZE JEDNOU - nikdy již nebude dostupný!
+            </p>
+            <button onclick="window.print()" class="print-btn">🖨️ Vytisknout Kartu</button>
+            <button onclick="saveToPDF()" class="print-btn">💾 Uložit jako PDF</button>
+            <a href="/" class="print-btn" style="background: #6c757d;">🏠 Zpět na Hlavní Stránku</a>
+        </div>
+
+        <!-- Gift Card -->
+        <div class="card-container">
+            <div class="card-background"></div>
+            <div class="card-content">
+                <!-- Header -->
+                <div class="card-header">
+                    <div class="bitcoin-logo">₿</div>
+                    <h1 class="card-title"><%= brandName %></h1>
+                    <p class="card-subtitle">Bitcoin Offline Wallet Gift Card</p>
+                    <p class="card-date">Vytvořeno: <%= createdDate %></p>
+                    <div class="network-badge"><%= network === 'mainnet' ? 'BITCOIN MAINNET' : 'BITCOIN TESTNET' %></div>
+                </div>
+
+                <!-- QR Codes -->
+                <div class="qr-section">
+                    <div class="qr-box">
+                        <img src="<%= addressQRCode %>" alt="Bitcoin Address QR Code">
+                        <div class="qr-label">📬 Bitcoin Adresa</div>
+                        <div class="qr-sublabel">Naskenujte pro vklad BTC</div>
+                    </div>
+                    <div class="qr-box">
+                        <img src="<%= tokenQRCode %>" alt="Redemption Token QR Code">
+                        <div class="qr-label">🔑 Párovací Token</div>
+                        <div class="qr-sublabel">Naskenujte pro info o peněžence</div>
+                    </div>
+                </div>
+
+                <!-- Seed Phrase (24 words) -->
+                <div class="seed-section">
+                    <div class="seed-title">🔐 SEED PHRASE (24 SLOV)</div>
+                    <div class="seed-grid">
+                        <% mnemonic.forEach((word, index) => { %>
+                        <div class="seed-word">
+                            <span class="seed-word-number"><%= (index + 1).toString().padStart(2, '0') %>.</span>
+                            <span class="seed-word-text"><%= word %></span>
+                        </div>
+                        <% }) %>
+                    </div>
+                </div>
+
+                <!-- Bitcoin Address -->
+                <div class="address-section">
+                    <div class="address-label">Bitcoin Bech32 Adresa (P2WPKH):</div>
+                    <div class="address-value"><%= address %></div>
+                </div>
+
+                <!-- Pairing Token -->
+                <div class="token-section">
+                    <div class="token-label">Párovací Token:</div>
+                    <div class="token-value"><%= token %></div>
+                    <div class="token-url">🔗 <%= redeemURL %></div>
+                </div>
+
+                <!-- Warning -->
+                <div class="warning-section">
+                    <div class="warning-title">
+                        <span>⚠️</span>
+                        <span>KRITICKY DŮLEŽITÉ - PŘEČTĚTE SI!</span>
+                    </div>
+                    <div class="warning-content">
+                        <strong>ČESKY:</strong>
+                        <ul>
+                            <li><strong>SEED PHRASE NIKDY NESDÍLEJTE!</strong> Kdo má seed, ovládá peněženku a všechny BTC na ní.</li>
+                            <li>Uchovávejte tuto kartičku na <strong>bezpečném místě</strong> (trezor, sejf).</li>
+                            <li>NEFOŤTE seed phrase, neukládejte do cloudu, neposílejte emailem!</li>
+                            <li>Pro import peněženky použijte těchto 24 slov v libovolné BIP39 kompatibilní peněžence.</li>
+                            <li>Bitcoin adresa je pro <strong>příjem BTC</strong> - můžete ji sdílet.</li>
+                            <li>Párovací token slouží k ověření kartičky (neobsahuje přístup k BTC).</li>
+                        </ul>
+                        <br>
+                        <strong>ENGLISH:</strong>
+                        <ul>
+                            <li><strong>NEVER SHARE THE SEED PHRASE!</strong> Whoever has the seed controls the wallet and all BTC on it.</li>
+                            <li>Keep this card in a <strong>safe place</strong> (safe, vault).</li>
+                            <li>DO NOT photograph the seed, save to cloud, or send via email!</li>
+                            <li>To import the wallet, use these 24 words in any BIP39 compatible wallet.</li>
+                            <li>Bitcoin address is for <strong>receiving BTC</strong> - you can share it.</li>
+                            <li>Pairing token is for verification (does not provide access to BTC).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <div class="instructions-title">📖 JAK POUŽÍT TUTO KARTU</div>
+                    <div class="instructions-content">
+                        <strong>Pro obdarovaného:</strong>
+                        <ol>
+                            <li><strong>Příjem BTC:</strong> Dárce vám může poslat Bitcoin na adresu uvedenou na kartě (nebo naskenovat QR kód).</li>
+                            <li><strong>Import do peněženky:</strong> Stáhněte si Bitcoin peněženku (např. Electrum, BlueWallet, Sparrow), zvolte "Import wallet" nebo "Restore from seed" a zadejte 24 slov v pořadí.</li>
+                            <li><strong>Derivační cesta:</strong> Používáme BIP-84 (m/84'/0'/0'/0/0) pro native SegWit. Většina peněženek to detekuje automaticky.</li>
+                            <li><strong>Párovací token:</strong> Navštivte URL výše pro ověření, že karta nebyla použita.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <p><strong><%= brandName %></strong> - Offline Bitcoin Wallet Generator</p>
+                    <p style="margin-top: 10px;">
+                        <%= warningMessage %>
+                    </p>
+                    <p style="margin-top: 10px; font-size: 10px;">
+                        Network: <%= network %> | BIP39 Standard | BIP-84 Derivation (m/84'/0'/0'/0/0) | P2WPKH (bech32)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function saveToPDF() {
+            // Modern browsers support print to PDF
+            window.print();
+        }
+
+        // Prevent accidental navigation away
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = 'Seed phrase nebude znovu dostupný! Opravdu chcete opustit stránku?';
+        });
+    </script>
+</body>
+</html>

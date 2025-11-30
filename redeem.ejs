@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyzvednutí Dárkové Karty - <%= brandName %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 50px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-redeemed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-value {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-all;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .instructions-title {
+            font-weight: 700;
+            color: #1565c0;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .instructions-content {
+            color: #0d47a1;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .instructions-content ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instructions-content li {
+            margin-bottom: 10px;
+        }
+
+        .instructions-content strong {
+            font-weight: 700;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .warning-title {
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-content {
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .network-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f7931a;
+            color: white;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .info-value {
+                text-align: left;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon"><% if (redeemed) { %>✅<% } else { %>🎁<% } %></div>
+            <h1>
+                <% if (redeemed) { %>
+                    Karta Již Byla Použita
+                <% } else { %>
+                    Bitcoin Dárková Karta
+                <% } %>
+            </h1>
+            <p class="subtitle"><%= brandName %></p>
+            
+            <div class="status-badge <%= redeemed ? 'status-redeemed' : 'status-active' %>">
+                <% if (redeemed) { %>
+                    ❌ Použito <%= redeemedDate %>
+                <% } else { %>
+                    ✅ Aktivní - Připraveno k použití
+                <% } %>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-row">
+                <span class="info-label">Bitcoin Adresa:</span>
+                <span class="info-value"><%= address %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Vytvořeno:</span>
+                <span class="info-value"><%= createdDate %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Síť:</span>
+                <span class="info-value">
+                    <%= network === 'mainnet' ? 'Bitcoin Mainnet' : 'Bitcoin Testnet' %>
+                    <span class="network-badge"><%= network.toUpperCase() %></span>
+                </span>
+            </div>
+            <% if (redeemed) { %>
+            <div class="info-row">
+                <span class="info-label">Datum použití:</span>
+                <span class="info-value"><%= redeemedDate %></span>
+            </div>
+            <% } %>
+        </div>
+
+        <% if (!redeemed) { %>
+        <div class="instructions">
+            <div class="instructions-title">📖 Jak Importovat Peněženku</div>
+            <div class="instructions-content">
+                <p><strong>Pro přístup k Bitcoin na této adrese potřebujete seed phrase (24 slov) z tiskové karty.</strong></p>
+                
+                <ol>
+                    <li>
+                        <strong>Stáhněte Bitcoin peněženku:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>Electrum (desktop) - <a href="https://electrum.org" target="_blank" style="color: #2196f3;">electrum.org</a></li>
+                            <li>BlueWallet (mobil) - iOS/Android</li>
+                            <li>Sparrow Wallet (desktop) - pokročilé</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Zvolte "Import wallet" nebo "Restore from seed"</strong>
+                    </li>
+                    <li>
+                        <strong>Zadejte 24 slov</strong> z tiskové karty v přesném pořadí
+                    </li>
+                    <li>
+                        <strong>Derivační cesta:</strong> Peněženka by měla automaticky detekovat BIP-84 (m/84'/0'/0'/0/0)
+                    </li>
+                    <li>
+                        <strong>✅ Hotovo!</strong> Uvidíte zůstatek a můžete posílat/přijímat BTC
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <% } %>
+
+        <div class="warning">
+            <div class="warning-title">
+                <span>⚠️</span>
+                <span>BEZPEČNOSTNÍ UPOZORNĚNÍ</span>
+            </div>
+            <div class="warning-content">
+                <% if (!redeemed) { %>
+                <p><strong>Seed phrase (24 slov) je na tiskové kartě.</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Nikdy seed phrase nesdílejte s nikým</li>
+                    <li>Neposílejte seed emailem ani jinak online</li>
+                    <li>Kdo má seed, má přístup ke všem BTC na adrese</li>
+                    <li>Uchovávejte tiskovou kartu v bezpečí</li>
+                </ul>
+                <% } else { %>
+                <p>Tato karta byla již použita. Pokud máte původní seed phrase (24 slov), můžete ji stále importovat do libovolné peněženky.</p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="/" class="btn btn-secondary">
+                🏠 Zpět na Hlavní Stránku
+            </a>
+        </div>
+    </div>
+</body>
+</html>

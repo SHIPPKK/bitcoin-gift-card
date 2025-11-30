@@ -1,0 +1,86 @@
+# ================================================================
+# Bitcoin Gift Card Generator - .gitignore
+# ================================================================
+
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+wallets.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+.project
+.settings/
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+
+# Build
+dist/
+build/
+.cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Security - NEVER commit these!
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa*
+secrets/
+
+# Documentation generated files
+docs/.build/
+
+# ================================================================
+# CRITICAL: NEVER commit these patterns!
+# ================================================================
+# 
+# .env              - Contains secrets
+# *.db              - May contain sensitive data
+# *.key / *.pem     - Private keys
+# node_modules/     - Large, can be regenerated
+#
+# Always review before committing!
+# ================================================================

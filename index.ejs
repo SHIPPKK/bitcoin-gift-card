@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= brandName %> - Bitcoin Dárková Karta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .network-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .network-mainnet {
+            background: #f7931a;
+            color: white;
+        }
+
+        .network-testnet {
+            background: #ffa500;
+            color: white;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .warning-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .warning-text {
+            font-size: 14px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border: 2px solid #0c5460;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .info-title {
+            font-weight: 700;
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #0c5460;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎁</div>
+        <h1><%= brandName %></h1>
+        <p class="subtitle">Offline Bitcoin Dárková Peněženka</p>
+        
+        <div class="network-badge network-<%= network %>">
+            🌐 <%= network === 'mainnet' ? 'Bitcoin Mainnet' : 'Bitcoin Testnet' %>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <div class="feature-title">Plně Offline</div>
+                <div class="feature-text">Seed phrase nikdy neopouští váš prohlížeč</div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">BIP39 Standard</div>
+                <div class="feature-text">24 slov, kompatibilní se všemi peněženkami</div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Bech32 Adresa</div>
+                <div class="feature-text">Native SegWit (bc1...) pro nižší poplatky</div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🖨️</div>
+                <div class="feature-title">Tisknutelné</div>
+                <div class="feature-text">Krásná dárková kartička s QR kódy</div>
+            </div>
+        </div>
+
+        <a href="/generate-gift" class="btn">
+            ✨ Vytvořit Dárkovou Kartu
+        </a>
+
+        <div class="warning">
+            <div class="warning-title">
+                <span>⚠️</span>
+                <span>DŮLEŽITÉ BEZPEČNOSTNÍ UPOZORNĚNÍ</span>
+            </div>
+            <div class="warning-text">
+                <strong>Seed phrase (24 slov) je zobrazena POUZE JEDNOU.</strong> Seed není nikde uložen - existuje pouze na vygenerované kartičce. Kdo má seed, ovládá peněženku! Proto:
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>Vytiskněte si kartičku nebo si seed bezpečně opište</li>
+                    <li>Nikdy seed nesdílejte s nikým</li>
+                    <li>Neukládejte seed digitálně (email, cloud, foto)</li>
+                    <li>Uchovávejte kartičku na bezpečném místě</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info">
+            <div class="info-title">ℹ️ Jak to funguje</div>
+            <div class="info-text">
+                1. Klikněte na "Vytvořit Dárkovou Kartu"<br>
+                2. Systém vygeneruje novou Bitcoin peněženku (BIP39 seed + bech32 adresa)<br>
+                3. Kartička obsahuje QR kódy pro vklad BTC a párovací token<br>
+                4. Vytiskněte si kartičku nebo ji uložte jako PDF<br>
+                5. Obdarovaný naskenuje QR kód nebo použije párovací token<br>
+                6. Seed fráze umožní import do libovolné Bitcoin peněženky
+            </div>
+        </div>
+    </div>
+</body>
+</html>
